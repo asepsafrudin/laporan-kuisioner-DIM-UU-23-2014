@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hasil Laporan — Landing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Hasil Laporan</h1>
+    <p class="lead">Interactive viewer for <code>hasil_laporan.json</code>. Click a Timestamp to view details. Use search to filter entries.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input id="search" placeholder="Search (email, field values, etc.)" />
+
+      <select id="filter_basic" title="Urusan Wajib Terkait Pelayanan Dasar"></select>
+      <select id="filter_nonbasic" title="Urusan Wajib Tidak Terkait Pelayanan Dasar"></select>
+      <select id="filter_choice" title="Urusan Pilihan"></select>
+      <button id="reset_filters" title="Reset filters">Reset Filters</button>
+
+      <button id="refresh">Load JSON</button>
+      <button id="download">Download JSON</button>
+      <label class="hint">If loading fails, you can <input type="file" id="fileInput" accept="application/json"/> load the JSON file manually.</label>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar">
+        <h2>Timestamps (<span id="count">0</span>)</h2>
+        <ul id="list"></ul>
+      </aside>
+
+      <section class="content">
+        <h2>Preview</h2>
+        <div id="preview">Select a timestamp to see details.</div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <small>Created by script — displays grouped records by <code>Timestamp</code>.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
